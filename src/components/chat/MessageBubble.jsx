@@ -62,7 +62,7 @@ function MessageBubble({ message }) {
           </div>
         )}
 
-        <div className="text-sm leading-7 break-words">
+        <div className="text-sm leading-7 wrap-break-word">
           <ReactMarkdown
             rehypePlugins={[rehypeHighlight]}
             components={{
