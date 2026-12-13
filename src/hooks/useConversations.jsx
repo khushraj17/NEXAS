@@ -61,6 +61,24 @@ const handleDeleteConversation = (id) => {
   }));
 };
 
+const handleRenameConversation = (id, newTitle) => {
+  const title = newTitle.trim();
+
+  if (!title) return;
+
+  setState((prev) => ({
+    ...prev,
+    conversations: prev.conversations.map((conversation) =>
+      conversation.id === id
+        ? {
+            ...conversation,
+            title,
+            updatedAt: new Date().toISOString(),
+          }
+        : conversation
+    ),
+  }));
+};
 
   const { conversations, activeConversationId } = state;
 
@@ -152,6 +170,7 @@ const handleDeleteConversation = (id) => {
     handleSelectConversation,
     handleSendMessage,
     handleDeleteConversation,
+    handleRenameConversation,
   };
 }
 

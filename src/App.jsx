@@ -16,6 +16,7 @@ function App() {
     handleSelectConversation,
     handleSendMessage,
     handleDeleteConversation,
+    handleRenameConversation,
   } = useConversations();
 
   const handleStartNewChat = () => {
@@ -42,6 +43,7 @@ function App() {
         activeConversationId={activeConversationId}
         onSelectConversation={handleSelectChat}
         onDeleteConversation={handleDeleteConversation}
+        onRenameConversation={handleRenameConversation}
       />
 
       <Workspace
