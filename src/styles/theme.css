@@ -1,0 +1,23 @@
+:root {
+  --color-background: #050505;
+  --color-primary: #D4FF24;
+  --color-accent: #D4FF24;
+
+  --color-surface: #101010;
+  --color-surface-glass: rgba(22, 22, 22, 0.78);
+  --color-surface-hover: #1B1B1B;
+
+  --color-text-primary: #F2F2F2;
+  --color-text-secondary: #999999;
+  --color-text-muted: #666666;
+
+  --color-border: rgba(255,255,255,0.09);
+
+  --gradient-brand: linear-gradient(
+    110deg,
+    #1558C9,
+    #D4FF24
+  );
+
+  --glass-blur: 16px;
+}
