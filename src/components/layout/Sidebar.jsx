@@ -6,7 +6,14 @@ import {
   PanelLeftClose,
 } from "lucide-react";
 
-function Sidebar({ open, onClose, onNewChat }) {
+function Sidebar({
+  open,
+  onClose,
+  onNewChat,
+  conversations,
+  activeConversationId,
+  onSelectConversation,
+}) {
   return (
     <aside
       className={`
@@ -53,9 +60,34 @@ function Sidebar({ open, onClose, onNewChat }) {
           RECENT CONVERSATIONS
         </p>
 
-        <div className="flex items-center gap-3 text-sm text-neutral-500 p-2">
-          <MessageSquare size={16} />
-          <span>No saved conversations yet</span>
+        <div className="flex flex-col gap-1 max-h-[60vh] overflow-y-auto chat-scrollbar">
+          {conversations.length === 0 ? (
+            <p className="text-sm text-neutral-500 p-2">
+              No conversations yet
+            </p>
+          ) : (
+            conversations.map((conversation) => (
+              <button
+                key={conversation.id}
+                onClick={() => onSelectConversation(conversation.id)}
+                className={`
+                  w-full flex items-center gap-3 text-left
+                  text-sm rounded-lg p-2 transition
+                  ${
+                    activeConversationId === conversation.id
+                      ? "bg-white/10 text-[#D4FF24]"
+                      : "text-neutral-300 hover:bg-white/5"
+                  }
+                `}
+              >
+                <MessageSquare size={16} className="shrink-0" />
+
+                <span className="truncate">
+                  {conversation.title}
+                </span>
+              </button>
+            ))
+          )}
         </div>
       </div>
     </aside>

@@ -3,13 +3,27 @@ import { useState } from "react";
 import Navbar from "./components/layout/Navbar";
 import Sidebar from "./components/layout/Sidebar";
 import Workspace from "./components/layout/Workspace";
+import useConversations from "./hooks/useConversations";
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
 
-  const handleNewChat = () => {
-    setMessages([]);
+  const {
+    conversations,
+    activeConversationId,
+    activeConversation,
+    handleNewChat,
+    handleSelectConversation,
+    handleSendMessage,
+  } = useConversations();
+
+  const handleStartNewChat = () => {
+    handleNewChat();
+    setSidebarOpen(false);
+  };
+
+  const handleSelectChat = (id) => {
+    handleSelectConversation(id);
     setSidebarOpen(false);
   };
 
@@ -22,12 +36,15 @@ function App() {
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        onNewChat={handleNewChat}
+        onNewChat={handleStartNewChat}
+        conversations={conversations}
+        activeConversationId={activeConversationId}
+        onSelectConversation={handleSelectChat}
       />
 
       <Workspace
-        messages={messages}
-        setMessages={setMessages}
+        messages={activeConversation?.messages || []}
+        onSendMessage={handleSendMessage}
       />
     </div>
   );
