@@ -39,9 +39,9 @@ function WelcomeScreen() {
         </p>
 
         <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">
-          Think. Create.{" "}
+          Think Create{" "}
           <span className="text-[#D4FF24]">
-            Execute.
+            Execute
           </span>
         </h1>
 

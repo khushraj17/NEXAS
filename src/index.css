@@ -74,3 +74,13 @@ body {
   background: #333333;
   border-radius: 10px;
 }
+
+/* Hide scrollbar but keep scrolling functional */
+.chat-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Edge, IE */
+}
+
+.chat-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Brave, Safari */
+}
