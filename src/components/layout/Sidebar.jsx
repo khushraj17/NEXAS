@@ -4,6 +4,7 @@ import {
   MessageSquare,
   Search,
   PanelLeftClose,
+  Trash2,
 } from "lucide-react";
 
 function Sidebar({
@@ -13,7 +14,18 @@ function Sidebar({
   conversations,
   activeConversationId,
   onSelectConversation,
+  onDeleteConversation,
 }) {
+  const handleDelete = (id, title) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${title}"?`
+    );
+
+    if (confirmed) {
+      onDeleteConversation(id);
+    }
+  };
+
   return (
     <aside
       className={`
@@ -49,7 +61,6 @@ function Sidebar({
         type="button"
         disabled
         className="w-full flex items-center gap-3 text-neutral-500 p-3 mt-3 cursor-not-allowed"
-        title="Coming soon"
       >
         <Search size={17} />
         Search chats
@@ -67,25 +78,48 @@ function Sidebar({
             </p>
           ) : (
             conversations.map((conversation) => (
-              <button
+              <div
                 key={conversation.id}
-                onClick={() => onSelectConversation(conversation.id)}
                 className={`
-                  w-full flex items-center gap-3 text-left
-                  text-sm rounded-lg p-2 transition
+                  group flex items-center gap-1 rounded-lg
                   ${
                     activeConversationId === conversation.id
-                      ? "bg-white/10 text-[#D4FF24]"
-                      : "text-neutral-300 hover:bg-white/5"
+                      ? "bg-white/10"
+                      : "hover:bg-white/5"
                   }
                 `}
               >
-                <MessageSquare size={16} className="shrink-0" />
+                <button
+                  onClick={() =>
+                    onSelectConversation(conversation.id)
+                  }
+                  className={`
+                    flex-1 min-w-0 flex items-center gap-3
+                    text-left text-sm p-2
+                    ${
+                      activeConversationId === conversation.id
+                        ? "text-[#D4FF24]"
+                        : "text-neutral-300"
+                    }
+                  `}
+                >
+                  <MessageSquare size={16} className="shrink-0" />
+                  <span className="truncate">
+                    {conversation.title}
+                  </span>
+                </button>
 
-                <span className="truncate">
-                  {conversation.title}
-                </span>
-              </button>
+                <button
+                  onClick={() =>
+                    handleDelete(conversation.id, conversation.title)
+                  }
+                  aria-label={`Delete ${conversation.title}`}
+                  title="Delete conversation"
+                  className="p-2 mr-1 text-neutral-500 hover:text-red-400 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition"
+                >
+                  <Trash2 size={15} />
+                </button>
+              </div>
             ))
           )}
         </div>

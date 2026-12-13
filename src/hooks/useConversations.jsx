@@ -48,6 +48,20 @@ function loadStoredState() {
 function useConversations() {
   const [state, setState] = useState(loadStoredState);
 
+
+const handleDeleteConversation = (id) => {
+  setState((prev) => ({
+    conversations: prev.conversations.filter(
+      (conversation) => conversation.id !== id
+    ),
+    activeConversationId:
+      prev.activeConversationId === id
+        ? null
+        : prev.activeConversationId,
+  }));
+};
+
+
   const { conversations, activeConversationId } = state;
 
   const activeConversation =
@@ -137,6 +151,7 @@ function useConversations() {
     handleNewChat,
     handleSelectConversation,
     handleSendMessage,
+    handleDeleteConversation,
   };
 }
 
